@@ -1,148 +1,140 @@
-<script src="https://frameby-marketing.github.io/Dashboard_Hub/nav.js"></script>
-
-
-
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width, initial-scale=1">
-<script>
-/* 폴더블(아이폰 듀오 펼침)·태블릿: PC 레이아웃(1000px)을 화면 폭에 맞춰 축소해서 보여줌.
-   접은 상태·일반 폰(짧은 변 560px 미만)은 기존 모바일 레이아웃 유지. PC 브라우저는 영향 없음. */
-(function(){var vp=document.getElementById('vp'),DESK=1000,cur='';
- function fit(){var sw=screen.width,sh=screen.height,land=window.matchMedia&&matchMedia('(orientation: landscape)').matches;
-  var w=land?Math.max(sw,sh):Math.min(sw,sh),shortSide=Math.min(sw,sh);
-  var c=(shortSide>=560&&w<DESK)?'width='+DESK:'width=device-width, initial-scale=1';
-  if(c!==cur){cur=c;vp.setAttribute('content',c);}}
- fit();addEventListener('orientationchange',function(){setTimeout(fit,150);});addEventListener('resize',fit);
- if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',fit);
-})();
-</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <title>영업이익 대시보드</title>
-<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){var l=localStorage.getItem('rmv2_theme');t=(l==='light'||l==='dark')?l:'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){var l=localStorage.getItem('rmv2_theme');t=(l==='light'||l==='dark')?l:'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <style>
-/* Layout: 상단 기간 필터 → KPI → 진단 → 폭포 → 월별(매출·공헌이익 / 영업이익) → 제품별 공헌이익 → 제품별 개당 수익 → 손익표 → 계산 기준 */
-/* 색상: 현금수지 대시보드와 동일 (라이트 = html.light 값, 다크 = 기본값) */
-:root{
- --bg:#f4f6fa;--surface:#ffffff;--surface2:#eef1f7;--line:#d4d8e8;--line2:#c5cbdc;
- --fg:#1a1d2e;--fg2:#4b5270;--muted:#9299b0;
- --green:#16a34a;--green-dim:#dcfce7;--red:#dc2626;--red-dim:#fee2e2;--blue:#2563eb;--blue-dim:#dbeafe;--yellow:#d97706;--accent:#4f46e5;
- --grid:#e8ebf3;--cost:#b3b9cc;--b2b:#0891b2;
- --sans:"Pretendard","IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
- --mono:"DM Mono",ui-monospace,Menlo,monospace;
+:root {
+  color-scheme: light;
+  --bg:#f5f5f7; --surface:#fff; --surface2:#f1f2f5; --line:#e5e5ea; --line2:#c7c7cc;
+  --fg:#1d1d1f; --fg2:#45454b; --muted:#65656d;
+  --green:#167745; --green-dim:#e5f6eb; --red:#c6293e; --red-dim:#fcebee;
+  --blue:#0071e3; --blue-dim:#e7f2ff; --yellow:#a15b06; --accent:#0066cc;
+  --grid:#ededf1; --cost:#b9bfcc; --b2b:#7561cb;
+  --hero:#eef5ff; --hero-line:#d6e6fb; --toolbar:rgba(255,255,255,.91);
+  --shadow:0 3px 14px rgba(29,29,31,.04);
+  --sans:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:var(--sans);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
- --bg:#0f1117;--surface:#181b23;--surface2:#1e2130;--line:#2a2d3a;--line2:#363950;
- --fg:#e8eaf0;--fg2:#9ca3b0;--muted:#5a6070;
- --green:#22c55e;--green-dim:#166534;--red:#ef4444;--red-dim:#7f1d1d;--blue:#3b82f6;--blue-dim:#1e3a5f;--yellow:#f59e0b;--accent:#6366f1;
- --grid:#22252f;--cost:#4a5066;--b2b:#22b8cf;color-scheme:dark}}
-:root[data-theme="dark"]{
- --bg:#0f1117;--surface:#181b23;--surface2:#1e2130;--line:#2a2d3a;--line2:#363950;
- --fg:#e8eaf0;--fg2:#9ca3b0;--muted:#5a6070;
- --green:#22c55e;--green-dim:#166534;--red:#ef4444;--red-dim:#7f1d1d;--blue:#3b82f6;--blue-dim:#1e3a5f;--yellow:#f59e0b;--accent:#6366f1;
- --grid:#22252f;--cost:#4a5066;--b2b:#22b8cf;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:24px 56px;display:flex;flex-direction:column;gap:18px}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-header.top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
-h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance}
-.sub{color:var(--fg2);margin:4px 0 0;font-size:13px}
-.theme-toggle{display:flex;align-items:center;gap:2px;background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:3px;flex-shrink:0}
-.theme-btn{padding:5px 14px;border-radius:16px;border:none;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:5px}
-.b2b-btn{padding:5px 14px;border-radius:16px;border:none;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:500;cursor:pointer}
-.b2b-btn:hover{color:var(--fg)}
-.b2b-btn[aria-pressed="true"]{background:var(--b2b);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.theme-btn:hover{color:var(--fg)}
-.theme-btn[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;border-bottom:1px solid var(--line)}
-.fgroup{display:flex;align-items:center;gap:8px}
-.flabel{font-size:12px;color:var(--muted)}
-select{font:inherit;font-size:13px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
-select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.kpi .l{font-size:12px;color:var(--fg2)}
-.kpi .v{font-size:24px;font-weight:500;letter-spacing:-.02em}
-.kpi .v.neg{color:var(--red)} .kpi .v.pos{color:var(--green)}
-.kpi .d{font-size:12px;color:var(--muted)}
-.kpi .d .up{color:var(--green)} .kpi .d .dn{color:var(--red)}
-.kpi.hero{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;min-width:0}
-.panel h2{font-size:15px;font-weight:600;margin:0}
-.panel .hint{color:var(--muted);font-size:12px;margin:2px 0 12px}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-.scroll{overflow-x:auto}
-svg text{fill:var(--fg2);font-family:var(--sans);font-size:11px}
-svg .val{fill:var(--fg);font-family:var(--mono);font-size:11px}
-svg .gl{stroke:var(--grid);stroke-width:1}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--fg2);margin-top:8px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-thead th{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.02em;background:var(--surface2)}
-tr.total td{font-weight:600;border-top:1px solid var(--line2);background:var(--surface2)}
-tr.sub td{color:var(--fg2)}
-td.neg{color:var(--red)}
-.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
-.pill.ok{background:var(--green-dim);color:var(--green)}
-.pill.bad{background:var(--red-dim);color:var(--red)}
-.pill.na{background:var(--surface2);color:var(--muted)}
-.note{font-size:12px;color:var(--muted);margin-top:10px}
-.note b{color:var(--fg2);font-weight:600}
-.assume{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--fg2);font-size:13px;max-width:85ch}
-.assume b{color:var(--fg);font-weight:600}
-.prow{display:grid;grid-template-columns:120px minmax(0,1fr) 88px 68px;gap:12px;align-items:center;padding-block:7px;border-bottom:1px solid var(--line)}
-.prow.head{font-size:11px;color:var(--muted);padding-block:4px}
-.prow .track{position:relative;height:22px;background:var(--surface2);border-radius:4px}
-.prow .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;display:flex}
-.prow .fill span{height:100%}
-.prow .amt{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:12px;color:var(--fg);padding-left:8px;white-space:nowrap}
-.prow .r{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;color:var(--fg2)}
-.prow.adr{grid-template-columns:120px minmax(0,1fr) 72px 68px}
-.prow.tot{border-bottom:none;font-weight:600}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.pbtn{font:inherit;font-size:13px;color:var(--fg2);background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer}
-.pbtn:hover{color:var(--fg)}
-.pbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.pk div{background:var(--surface2);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.pk .l{font-size:11px;color:var(--muted)} .pk .v{font-size:18px;font-weight:500}
-@media (max-width:640px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#tip{position:fixed;pointer-events:none;background:var(--surface2);color:var(--fg);border:1px solid var(--line2);font-size:12px;padding:7px 10px;border-radius:6px;z-index:20;white-space:nowrap;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi.hero{grid-column:span 2}.grid2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.prow,.prow.adr{grid-template-columns:84px minmax(0,1fr) 60px}.prow .share{display:none}}
-@media (max-width:420px){.wrap{padding-inline:16px}.kpi .v{font-size:20px}}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#101012; --surface:#1c1c1e; --surface2:#29292d; --line:#343439; --line2:#55555e;
+  --fg:#f5f5f7; --fg2:#d1d1d7; --muted:#a5a5af;
+  --green:#5bd48c; --green-dim:#193a2a; --red:#ff7585; --red-dim:#48242d;
+  --blue:#5aaaff; --blue-dim:#193454; --yellow:#ffb75e; --accent:#69b2ff;
+  --grid:#303035; --cost:#717785; --b2b:#b29bff;
+  --hero:#19283d; --hero-line:#304863; --toolbar:rgba(28,28,30,.93);
+  --shadow:0 3px 14px rgba(0,0,0,.17);
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.55 var(--sans); -webkit-text-size-adjust:100% }
+.wrap { max-width:1320px; margin-inline:auto; padding:44px 32px 72px; display:grid; gap:22px }
+.num, svg .val { font-variant-numeric:tabular-nums }
+header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px }
+h1 { margin:0; font-size:clamp(28px,5vw,48px); line-height:1.1; letter-spacing:-.055em; font-weight:720 }
+.sub { margin:10px 0 0; color:var(--muted); font-size:13px }
+.sub b { color:var(--fg); font-weight:650 }
+.theme-toggle { display:inline-flex; padding:3px; gap:3px; background:var(--surface2); border:1px solid var(--line); border-radius:12px }
+.theme-btn, .b2b-btn, .pbtn { font:inherit; font-size:13px; font-weight:600; cursor:pointer }
+.theme-btn, .b2b-btn { min-height:34px; padding:4px 12px; color:var(--muted); border:0; border-radius:8px; background:transparent; white-space:nowrap }
+.theme-btn:hover, .b2b-btn:hover { color:var(--fg) }
+.theme-btn[aria-pressed="true"], .b2b-btn[aria-pressed="true"] { background:var(--surface); color:var(--accent); box-shadow:0 1px 4px rgba(0,0,0,.12) }
+.filters { position:sticky; top:calc(env(safe-area-inset-top, 0px) + 8px); z-index:5; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px 14px; padding:8px 12px; background:var(--toolbar); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); backdrop-filter:blur(18px) }
+.fgroup { display:flex; align-items:center; gap:10px }
+.flabel { color:var(--muted); font-size:13px; font-weight:600 }
+select { min-height:38px; font:inherit; font-weight:600; color:var(--fg); background:var(--surface); border:1px solid var(--line2); border-radius:9px; padding:4px 8px; cursor:pointer }
+:where(button,select,[tabindex]):focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.kpis { display:grid; grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,1fr)); gap:14px }
+.kpi, .panel { min-width:0; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow) }
+.kpi { display:flex; flex-direction:column; gap:6px; border-radius:20px; padding:18px 17px; overflow-wrap:anywhere }
+.kpi.hero { background:var(--hero); border-color:var(--hero-line) }
+.kpi .l { color:var(--fg2); font-weight:650; font-size:13px }
+.kpi .v { font-size:clamp(22px,2.5vw,34px); font-weight:710; line-height:1.15; letter-spacing:-.045em }
+.kpi.hero .v { font-size:clamp(30px,3vw,42px) }
+.kpi .v.neg, .dn, td.neg { color:var(--red) }
+.kpi .v.pos, .up { color:var(--green) }
+.kpi .d { color:var(--muted); font-size:12px }
+.panel { padding:24px; border-radius:22px }
+.panel h2 { margin:0; font-size:21px; font-weight:700; letter-spacing:-.035em; line-height:1.25 }
+.panel .hint, .note { color:var(--muted); font-size:13px; margin:7px 0 15px }
+.note { margin:12px 0 0 }
+.note b, .assume b { color:var(--fg); font-weight:670 }
+.assume { margin:12px 0 0; padding-left:1.2em; display:grid; gap:7px; color:var(--fg2); max-width:94ch }
+.grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px }
+.grid2 .panel { display:flex; flex-direction:column }
+.grid2 .scroll { margin-top:auto }
+.scroll { overflow-x:auto; overscroll-behavior-x:contain; scrollbar-color:var(--line2) transparent }
+.scroll svg { display:block }
+svg text { font-family:var(--sans) }
+svg text:where(:not([fill])) { fill:var(--fg2) }
+svg text:where(:not([font-size])) { font-size:11px }
+svg .val { font-weight:600 }
+svg .gl { stroke:var(--grid); stroke-width:1 }
+.legend { display:flex; flex-wrap:wrap; gap:6px 14px; color:var(--fg2); font-size:12px; margin-top:12px }
+.legend i { display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:5px; vertical-align:0 }
+table { border-collapse:separate; border-spacing:0; width:100%; font-size:13px }
+th,td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap }
+th:first-child,td:first-child { text-align:left; position:sticky; left:0; background:var(--surface) }
+thead th, thead th:first-child { font-weight:650; color:var(--fg2); background:var(--surface2) }
+thead th:first-child { border-start-start-radius:8px }
+thead th:last-child { border-start-end-radius:8px }
+tbody tr.total td { font-weight:670; border-top:1px solid var(--line2); background:var(--surface2) }
+tbody tr.sub td { color:var(--fg2) }
+.pill { display:inline-flex; gap:4px; font-size:11px; font-weight:650; padding:3px 8px; border-radius:99px }
+.pill.ok { background:var(--green-dim); color:var(--green) }
+.pill.bad { background:var(--red-dim); color:var(--red) }
+.pill.na { background:var(--surface2); color:var(--muted) }
+.tabs { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px }
+.pbtn { min-height:36px; color:var(--fg2); background:var(--surface2); border:1px solid transparent; border-radius:99px; padding:5px 12px }
+.pbtn:hover { border-color:var(--line2) }
+.pbtn[aria-pressed="true"] { background:var(--blue-dim); color:var(--accent); border-color:var(--hero-line) }
+.pk { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:12px }
+.pk div { background:var(--surface2); border-radius:12px; padding:10px 12px; display:grid; gap:4px; min-width:0; overflow-wrap:anywhere }
+.pk .l { font-size:12px; color:var(--muted) }
+.pk .v { font-size:19px; font-weight:650 }
+#tip { position:fixed; pointer-events:none; background:var(--surface); color:var(--fg); border:1px solid var(--line2); font-size:12px; padding:8px 11px; border-radius:10px; z-index:20; max-width:calc(100vw - 16px); box-shadow:0 5px 20px rgba(0,0,0,.17) }
+@media (max-width:1000px) {
+ .kpis { grid-template-columns:repeat(4,minmax(0,1fr)) }
+ .kpi.hero { grid-column:1/-1 }
+}
+@media (max-width:900px) { .grid2 { grid-template-columns:minmax(0,1fr) } }
+@media (max-width:640px) {
+ .wrap { padding:24px 14px 44px; gap:15px }
+ .kpis, .pk { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+ .kpi { padding:13px }
+ .panel { padding:17px; border-radius:18px }
+ .panel h2 { font-size:19px }
+ .grid2 { gap:15px }
+ .filters { padding:7px; gap:6px }
+ .fgroup { gap:5px }
+ .b2b-btn { padding-inline:7px }
+ .theme-btn, .b2b-btn, .pbtn, select { min-height:40px }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<script src="https://frameby-marketing.github.io/Dashboard_Hub/nav.js"></script>
+<main class="wrap">
  <header class="top">
   <div>
    <h1>영업이익 대시보드</h1>
    <p class="sub">2026년 1~9월 · <b id="scope" style="color:var(--fg);font-weight:600">B2C + B2B</b> · 부가세 포함 · 쿠팡·M몰은 공급가 기준</p>
   </div>
-  <div class="top-actions">
+  <div class="theme-toggle" role="group" aria-label="화면 모드">
+   <button class="theme-btn" data-mode="light">라이트</button>
+   <button class="theme-btn" data-mode="dark">다크</button>
+  </div>
+ </header>
+
+ <div class="filters" role="group" aria-label="손익 필터">
+  <div class="fgroup"><label class="flabel" for="f-month">기간</label><select id="f-month"></select></div>
   <div class="theme-toggle" role="group" aria-label="B2B 포함 여부">
    <button class="b2b-btn" data-b2b="0" aria-pressed="false">B2B 제외</button>
    <button class="b2b-btn" data-b2b="1" aria-pressed="true">B2B 포함</button>
   </div>
-  <div class="theme-toggle" role="group" aria-label="화면 모드">
-   <button class="theme-btn" data-mode="light">☀️ 일반모드</button>
-   <button class="theme-btn" data-mode="dark">🌙 다크모드</button>
-  </div>
-  </div>
- </header>
-
- <div class="filters">
-  <div class="fgroup"><span class="flabel">기간</span><select id="f-month" aria-label="기간"></select></div>
  </div>
 
  <section class="kpis" id="kpis" aria-label="요약"></section>
@@ -159,20 +151,20 @@ td.neg{color:var(--red)}
  <section class="panel">
   <h2>매출에서 영업이익까지</h2>
   <p class="hint">어떤 비용이 이익을 가장 많이 가져가는지 보여줍니다. 막대 아래 %는 매출 대비 비율입니다.</p>
-  <div class="scroll"><svg id="wf" viewBox="0 0 900 300" style="width:100%;min-width:640px;height:auto" role="img" aria-label="손익 폭포 차트"></svg></div>
+  <div class="scroll" data-scroll-for="wf"><svg id="wf" viewBox="0 0 900 300" style="width:100%;min-width:640px;height:auto" role="img" aria-label="손익 폭포 차트"></svg></div>
  </section>
 
  <div class="grid2">
   <section class="panel">
    <h2>월별 매출</h2>
    <p class="hint">채널별로 쌓았습니다. 쿠팡은 발주 시점 기준이라 달마다 들쭉날쭉할 수 있습니다.</p>
-   <div class="scroll"><svg id="rev" viewBox="0 0 520 250" style="width:100%;min-width:420px;height:auto" role="img" aria-label="월별 채널별 매출"></svg></div>
+   <div class="scroll" data-scroll-for="rev"><svg id="rev" viewBox="0 0 520 250" style="width:100%;min-width:420px;height:auto" role="img" aria-label="월별 채널별 매출"></svg></div>
    <div class="legend" id="rev-legend"></div>
   </section>
   <section class="panel">
    <h2>월별 공헌이익</h2>
    <p class="hint">막대는 그 달 고정비+변동비, 선은 광고비까지 뺀 공헌이익입니다. 선이 막대 위로 올라가야 흑자입니다.</p>
-   <div class="scroll"><svg id="cm" viewBox="0 0 520 250" style="width:100%;min-width:420px;height:auto" role="img" aria-label="월별 공헌이익"></svg></div>
+   <div class="scroll" data-scroll-for="cm"><svg id="cm" viewBox="0 0 520 250" style="width:100%;min-width:420px;height:auto" role="img" aria-label="월별 공헌이익"></svg></div>
    <div class="legend"><span><i style="background:var(--accent);height:3px;width:14px;border-radius:2px;vertical-align:3px"></i>공헌이익</span><span><i style="background:var(--red);opacity:.45"></i>고정비+변동비</span></div>
   </section>
  </div>
@@ -180,7 +172,7 @@ td.neg{color:var(--red)}
  <section class="panel">
   <h2>월별 영업이익</h2>
   <p class="hint">공헌이익에서 고정비와 변동비를 뺀 금액입니다. 막대에 마우스를 올리면 영업이익률이 보입니다.</p>
-  <div class="scroll"><svg id="op" viewBox="0 0 900 250" style="width:100%;min-width:560px;height:auto" role="img" aria-label="월별 영업이익"></svg></div>
+  <div class="scroll" data-scroll-for="op"><svg id="op" viewBox="0 0 900 250" style="width:100%;min-width:560px;height:auto" role="img" aria-label="월별 영업이익"></svg></div>
  </section>
 
  <section class="panel">
@@ -188,7 +180,7 @@ td.neg{color:var(--red)}
   <p class="hint">제품을 고르면 그 제품의 공헌이익(광고비까지 뺀 금액)을 월별로 보여줍니다. 모든 채널 합산입니다.</p>
   <div class="tabs" id="p-tabs" role="group" aria-label="제품 선택"></div>
   <div class="pk" id="p-kpis"></div>
-  <div class="scroll"><svg id="pcm" viewBox="0 0 900 250" style="width:100%;min-width:560px;height:auto" role="img" aria-label="제품 월별 공헌이익"></svg></div>
+  <div class="scroll" data-scroll-for="pcm"><svg id="pcm" viewBox="0 0 900 250" style="width:100%;min-width:560px;height:auto" role="img" aria-label="제품 월별 공헌이익"></svg></div>
  </section>
 
  <section class="panel">
@@ -196,27 +188,27 @@ td.neg{color:var(--red)}
   <p class="hint">제품을 고르면 월별 매출 대비 광고비(%)를 보여줍니다. 매출은 모든 채널(배송비 수입 포함), 광고비는 자사몰·네이버·쿠팡 광고를 모두 더했습니다. 35% 이상인 달은 빨간색입니다.</p>
   <div class="tabs" id="a-tabs" role="group" aria-label="제품 선택"></div>
   <div class="pk" id="a-kpis"></div>
-  <div class="scroll"><svg id="adm" viewBox="0 0 900 260" style="width:100%;min-width:560px;height:auto" role="img" aria-label="제품 월별 매출과 광고비"></svg></div>
+  <div class="scroll" data-scroll-for="adm"><svg id="adm" viewBox="0 0 900 260" style="width:100%;min-width:560px;height:auto" role="img" aria-label="제품 월별 매출과 광고비"></svg></div>
   <div class="legend"><span><i style="background:var(--yellow);height:3px;width:14px;border-radius:2px;vertical-align:3px"></i>매출 대비 광고비</span><span><i style="background:none;border-top:2px dashed var(--muted);border-radius:0;height:0;width:14px;vertical-align:3px"></i>1~9월 평균</span></div>
  </section>
 
  <section class="panel">
   <h2>제품별 개당 수익 구조 <span style="font-size:12px;font-weight:400;color:var(--muted)">B2C 기준</span></h2>
   <p class="hint">모든 채널을 합쳐 한 개 팔 때 얼마 남는지 봅니다.</p>
-  <div class="scroll"><table id="unit"></table></div>
+  <div class="scroll" data-scroll-for="unit"><table id="unit"></table></div>
   <p class="note"><b>손익분기 ROAS</b>: 광고비 1원당 이만큼 이상 팔아야 광고를 해도 손해가 아닙니다. ROAS는 개당 매출과 같은 기준(배송비 수입 포함)이며, 쿠팡·M몰은 공급가로 계산됩니다.</p>
  </section>
 
  <section class="panel b2b-only" hidden>
   <h2>B2B 거래 내역</h2>
   <p class="hint">B2B는 수수료·광고비·배송비·포장비 없이 제품 원가만 뺍니다. 선택한 기간의 거래만 보여줍니다.</p>
-  <div class="scroll"><table id="b2b-t"></table></div>
+  <div class="scroll" data-scroll-for="b2b-t"><table id="b2b-t"></table></div>
  </section>
 
  <section class="panel">
   <h2>월별 손익표</h2>
   <p class="hint">위 차트들의 숫자 원본입니다. 단위: 만원</p>
-  <div class="scroll"><table id="pl"></table></div>
+  <div class="scroll" data-scroll-for="pl"><table id="pl"></table></div>
  </section>
 
  <section class="panel">
@@ -235,7 +227,7 @@ td.neg{color:var(--red)}
    <li><b>고정비·변동비</b>는 주신 월별 금액 그대로이며, 6월 변동비는 빈칸이라 0원으로 봤습니다.</li>
   </ul>
  </section>
-</div>
+</main>
 <div id="tip" hidden></div>
 <script>
 const DATA={"cells":[{"m":7,"c":"direct","p":"PH","units":534,"orders":534,"rev":29337074,"shipInc":1602000,"cogs":8909256,"pack":535602,"fee":1466854,"shipCost":1148100,"ads":8760505},{"m":7,"c":"direct","p":"DWPRO","units":139,"orders":139,"rev":13149418,"shipInc":556000,"cogs":4840675,"pack":108281,"fee":657471,"shipCost":298850,"ads":4531493},{"m":7,"c":"mmall","p":"DWPRO","units":21,"orders":21,"rev":1386063,"shipInc":0,"cogs":731325,"pack":16359,"fee":0,"shipCost":45150,"ads":0},{"m":7,"c":"cp","p":"DWPRO","units":102,"orders":0,"rev":6869700,"shipInc":0,"cogs":3552150,"pack":0,"fee":0,"shipCost":0,"ads":1591284},{"m":7,"c":"direct","p":"MK","units":620,"orders":620,"rev":15466247,"shipInc":1860000,"cogs":5193740,"pack":424080,"fee":773312,"shipCost":1333000,"ads":6913066},{"m":7,"c":"mmall","p":"MK","units":114,"orders":114,"rev":3225972,"shipInc":0,"cogs":954978,"pack":77976,"fee":0,"shipCost":245100,"ads":0},{"m":7,"c":"cp","p":"MK","units":30,"orders":0,"rev":657300,"shipInc":0,"cogs":251310,"pack":0,"fee":0,"shipCost":0,"ads":152256},{"m":7,"c":"direct","p":"DWPLUS","units":198,"orders":198,"rev":9785214,"shipInc":792000,"cogs":4626468,"pack":154242,"fee":489261,"shipCost":425700,"ads":4194879},{"m":7,"c":"mmall","p":"DWPLUS","units":9,"orders":9,"rev":395577,"shipInc":0,"cogs":210294,"pack":7011,"fee":0,"shipCost":19350,"ads":0},{"m":7,"c":"cp","p":"DWPLUS","units":80,"orders":0,"rev":3588000,"shipInc":0,"cogs":1869280,"pack":0,"fee":0,"shipCost":0,"ads":831117},{"m":7,"c":"direct","p":"ETC","units":522,"orders":456,"rev":6187614,"shipInc":1368000,"cogs":2165664,"pack":0,"fee":309381,"shipCost":980400,"ads":1433461},{"m":7,"c":"mmall","p":"ETC","units":75,"orders":75,"rev":1166407,"shipInc":0,"cogs":408242,"pack":0,"fee":0,"shipCost":161250,"ads":0},{"m":7,"c":"cp","p":"ETC","units":272,"orders":0,"rev":2312092,"shipInc":0,"cogs":809232,"pack":0,"fee":0,"shipCost":0,"ads":535568},{"m":7,"c":"direct","p":"MC","units":175,"orders":175,"rev":2705316,"shipInc":525000,"cogs":946861,"pack":0,"fee":135266,"shipCost":376250,"ads":185859},{"m":7,"c":"mmall","p":"MC","units":58,"orders":58,"rev":1379389,"shipInc":0,"cogs":482786,"pack":0,"fee":0,"shipCost":124700,"ads":0},{"m":7,"c":"cp","p":"MC","units":40,"orders":0,"rev":711200,"shipInc":0,"cogs":248920,"pack":0,"fee":0,"shipCost":0,"ads":164741},{"m":6,"c":"direct","p":"DWPRO","units":132,"orders":132,"rev":12534000,"shipInc":528000,"cogs":4596900,"pack":102828,"fee":626700,"shipCost":283800,"ads":5167097},{"m":6,"c":"mmall","p":"DWPRO","units":32,"orders":32,"rev":2112096,"shipInc":0,"cogs":1114400,"pack":24928,"fee":0,"shipCost":68800,"ads":0},{"m":6,"c":"cp","p":"DWPRO","units":148,"orders":0,"rev":9967800,"shipInc":0,"cogs":5154100,"pack":0,"fee":0,"shipCost":0,"ads":2941992},{"m":6,"c":"direct","p":"MK","units":781,"orders":781,"rev":19444803,"shipInc":2343000,"cogs":6542437,"pack":534204,"fee":972240,"shipCost":1679150,"ads":7619670},{"m":6,"c":"mmall","p":"MK","units":94,"orders":94,"rev":2660012,"shipInc":0,"cogs":787438,"pack":64296,"fee":0,"shipCost":202100,"ads":0},{"m":6,"c":"direct","p":"PH","units":318,"orders":318,"rev":13384300,"shipInc":954000,"cogs":3504360,"pack":217512,"fee":669215,"shipCost":683700,"ads":5609649},{"m":6,"c":"mmall","p":"PH","units":8,"orders":8,"rev":226384,"shipInc":0,"cogs":88160,"pack":5472,"fee":0,"shipCost":17200,"ads":0},{"m":6,"c":"direct","p":"DWPLUS","units":156,"orders":156,"rev":8804333,"shipInc":624000,"cogs":3645096,"pack":121524,"fee":440217,"shipCost":335400,"ads":4158967},{"m":6,"c":"cp","p":"DWPLUS","units":40,"orders":0,"rev":1794000,"shipInc":0,"cogs":934640,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":6,"c":"direct","p":"ETC","units":1398,"orders":535,"rev":7169447,"shipInc":1605000,"cogs":2509307,"pack":0,"fee":358472,"shipCost":1150250,"ads":1905369},{"m":6,"c":"mmall","p":"ETC","units":188,"orders":175,"rev":2870912,"shipInc":0,"cogs":1004819,"pack":0,"fee":0,"shipCost":376250,"ads":0},{"m":6,"c":"cp","p":"ETC","units":302,"orders":0,"rev":2551636,"shipInc":0,"cogs":893073,"pack":0,"fee":0,"shipCost":0,"ads":1282613},{"m":6,"c":"direct","p":"MC","units":223,"orders":223,"rev":3507666,"shipInc":669000,"cogs":1227683,"pack":0,"fee":175383,"shipCost":479450,"ads":864942},{"m":6,"c":"mmall","p":"MC","units":67,"orders":67,"rev":1603456,"shipInc":0,"cogs":561210,"pack":0,"fee":0,"shipCost":144050,"ads":0},{"m":6,"c":"cp","p":"MC","units":18,"orders":0,"rev":320040,"shipInc":0,"cogs":112014,"pack":0,"fee":0,"shipCost":0,"ads":94460},{"m":5,"c":"direct","p":"PH","units":757,"orders":757,"rev":28494812,"shipInc":2271000,"cogs":8342140,"pack":517788,"fee":1424741,"shipCost":1627550,"ads":8867782},{"m":5,"c":"mmall","p":"PH","units":24,"orders":24,"rev":679152,"shipInc":0,"cogs":264480,"pack":16416,"fee":0,"shipCost":51600,"ads":0},{"m":5,"c":"cp","p":"PH","units":198,"orders":0,"rev":4781700,"shipInc":0,"cogs":2181960,"pack":0,"fee":0,"shipCost":0,"ads":1260623},{"m":5,"c":"direct","p":"MK","units":732,"orders":732,"rev":19034974,"shipInc":2196000,"cogs":6131964,"pack":500688,"fee":951748,"shipCost":1573800,"ads":7629797},{"m":5,"c":"mmall","p":"MK","units":125,"orders":125,"rev":3537250,"shipInc":0,"cogs":1047125,"pack":85500,"fee":0,"shipCost":268750,"ads":0},{"m":5,"c":"cp","p":"MK","units":57,"orders":0,"rev":1248870,"shipInc":0,"cogs":477489,"pack":0,"fee":0,"shipCost":0,"ads":329246},{"m":5,"c":"direct","p":"DWPRO","units":122,"orders":122,"rev":11543437,"shipInc":488000,"cogs":4248650,"pack":95038,"fee":577172,"shipCost":262300,"ads":5687343},{"m":5,"c":"mmall","p":"DWPRO","units":22,"orders":22,"rev":1452066,"shipInc":0,"cogs":766150,"pack":17138,"fee":0,"shipCost":47300,"ads":0},{"m":5,"c":"direct","p":"DWPLUS","units":94,"orders":94,"rev":5848397,"shipInc":376000,"cogs":2196404,"pack":73226,"fee":292420,"shipCost":202100,"ads":1875182},{"m":5,"c":"mmall","p":"DWPLUS","units":18,"orders":18,"rev":791154,"shipInc":0,"cogs":420588,"pack":14022,"fee":0,"shipCost":38700,"ads":0},{"m":5,"c":"cp","p":"DWPLUS","units":56,"orders":0,"rev":2511600,"shipInc":0,"cogs":1308496,"pack":0,"fee":0,"shipCost":0,"ads":662145},{"m":5,"c":"direct","p":"ETC","units":1492,"orders":537,"rev":8031505,"shipInc":1611000,"cogs":2811027,"pack":0,"fee":401576,"shipCost":1154550,"ads":2036938},{"m":5,"c":"mmall","p":"ETC","units":360,"orders":214,"rev":4747301,"shipInc":0,"cogs":1661555,"pack":0,"fee":0,"shipCost":460100,"ads":0},{"m":5,"c":"cp","p":"ETC","units":492,"orders":0,"rev":4096935,"shipInc":0,"cogs":1433927,"pack":0,"fee":0,"shipCost":0,"ads":1080095},{"m":5,"c":"direct","p":"MC","units":380,"orders":380,"rev":5353332,"shipInc":1140000,"cogs":1873666,"pack":0,"fee":267667,"shipCost":817000,"ads":1751506},{"m":5,"c":"mmall","p":"MC","units":131,"orders":131,"rev":2955578,"shipInc":0,"cogs":1034452,"pack":0,"fee":0,"shipCost":281650,"ads":0},{"m":5,"c":"cp","p":"MC","units":44,"orders":0,"rev":668205,"shipInc":0,"cogs":233872,"pack":0,"fee":0,"shipCost":0,"ads":176162},{"m":4,"c":"direct","p":"DWPRO","units":244,"orders":244,"rev":22206620,"shipInc":976000,"cogs":8497300,"pack":190076,"fee":1110331,"shipCost":524600,"ads":6381513},{"m":4,"c":"mmall","p":"DWPRO","units":24,"orders":24,"rev":1584072,"shipInc":0,"cogs":835800,"pack":18696,"fee":0,"shipCost":51600,"ads":0},{"m":4,"c":"cp","p":"DWPRO","units":191,"orders":0,"rev":12863850,"shipInc":0,"cogs":6651575,"pack":0,"fee":0,"shipCost":0,"ads":3063462},{"m":4,"c":"direct","p":"MK","units":857,"orders":857,"rev":22406985,"shipInc":2571000,"cogs":7179089,"pack":586188,"fee":1120349,"shipCost":1842550,"ads":7936621},{"m":4,"c":"mmall","p":"MK","units":129,"orders":129,"rev":3650442,"shipInc":0,"cogs":1080633,"pack":88236,"fee":0,"shipCost":277350,"ads":0},{"m":4,"c":"cp","p":"MK","units":96,"orders":0,"rev":2103360,"shipInc":0,"cogs":804192,"pack":0,"fee":0,"shipCost":0,"ads":500905},{"m":4,"c":"direct","p":"PH","units":493,"orders":493,"rev":18957540,"shipInc":1479000,"cogs":5432860,"pack":337212,"fee":947877,"shipCost":1059950,"ads":8709478},{"m":4,"c":"mmall","p":"PH","units":19,"orders":19,"rev":537662,"shipInc":0,"cogs":209380,"pack":12996,"fee":0,"shipCost":40850,"ads":0},{"m":4,"c":"cp","p":"PH","units":14,"orders":0,"rev":338100,"shipInc":0,"cogs":154280,"pack":0,"fee":0,"shipCost":0,"ads":80517},{"m":4,"c":"direct","p":"DWPLUS","units":106,"orders":106,"rev":6512958,"shipInc":424000,"cogs":2476796,"pack":82574,"fee":325648,"shipCost":227900,"ads":2428946},{"m":4,"c":"mmall","p":"DWPLUS","units":4,"orders":4,"rev":175812,"shipInc":0,"cogs":93464,"pack":3116,"fee":0,"shipCost":8600,"ads":0},{"m":4,"c":"cp","p":"DWPLUS","units":81,"orders":0,"rev":3632850,"shipInc":0,"cogs":1892646,"pack":0,"fee":0,"shipCost":0,"ads":865145},{"m":4,"c":"direct","p":"MC","units":588,"orders":588,"rev":8777259,"shipInc":1764000,"cogs":3072040,"pack":0,"fee":438863,"shipCost":1264200,"ads":3002771},{"m":4,"c":"mmall","p":"MC","units":134,"orders":134,"rev":3124592,"shipInc":0,"cogs":1093607,"pack":0,"fee":0,"shipCost":288100,"ads":0},{"m":4,"c":"cp","p":"MC","units":128,"orders":0,"rev":1949235,"shipInc":0,"cogs":682232,"pack":0,"fee":0,"shipCost":0,"ads":464201},{"m":4,"c":"direct","p":"ETC","units":1808,"orders":826,"rev":13902288,"shipInc":2478000,"cogs":4865801,"pack":0,"fee":695114,"shipCost":1775900,"ads":6488383},{"m":4,"c":"mmall","p":"ETC","units":412,"orders":213,"rev":5142417,"shipInc":0,"cogs":1799846,"pack":0,"fee":0,"shipCost":457950,"ads":0},{"m":4,"c":"cp","p":"ETC","units":402,"orders":0,"rev":3725485,"shipInc":0,"cogs":1303920,"pack":0,"fee":0,"shipCost":0,"ads":887206},{"m":3,"c":"direct","p":"DWPRO","units":232,"orders":232,"rev":21872123,"shipInc":928000,"cogs":8079400,"pack":180728,"fee":1093606,"shipCost":498800,"ads":6327784},{"m":3,"c":"mmall","p":"DWPRO","units":15,"orders":15,"rev":990045,"shipInc":0,"cogs":522375,"pack":11685,"fee":0,"shipCost":32250,"ads":0},{"m":3,"c":"cp","p":"DWPRO","units":184,"orders":0,"rev":12392400,"shipInc":0,"cogs":6407800,"pack":0,"fee":0,"shipCost":0,"ads":1567365},{"m":3,"c":"direct","p":"PH","units":685,"orders":685,"rev":27051441,"shipInc":2055000,"cogs":7548700,"pack":468540,"fee":1352572,"shipCost":1472750,"ads":9353866},{"m":3,"c":"mmall","p":"PH","units":15,"orders":15,"rev":424470,"shipInc":0,"cogs":165300,"pack":10260,"fee":0,"shipCost":32250,"ads":0},{"m":3,"c":"cp","p":"PH","units":273,"orders":0,"rev":6592950,"shipInc":0,"cogs":3008460,"pack":0,"fee":0,"shipCost":0,"ads":833862},{"m":3,"c":"direct","p":"MK","units":635,"orders":635,"rev":18422535,"shipInc":1905000,"cogs":5319395,"pack":434340,"fee":921127,"shipCost":1365250,"ads":7601205},{"m":3,"c":"mmall","p":"MK","units":113,"orders":113,"rev":3197674,"shipInc":0,"cogs":946601,"pack":77292,"fee":0,"shipCost":242950,"ads":0},{"m":3,"c":"cp","p":"MK","units":73,"orders":0,"rev":1599430,"shipInc":0,"cogs":611521,"pack":0,"fee":0,"shipCost":0,"ads":202293},{"m":3,"c":"direct","p":"DWPLUS","units":133,"orders":133,"rev":8596637,"shipInc":532000,"cogs":3107678,"pack":103607,"fee":429832,"shipCost":285950,"ads":2180562},{"m":3,"c":"mmall","p":"DWPLUS","units":17,"orders":17,"rev":747201,"shipInc":0,"cogs":397222,"pack":13243,"fee":0,"shipCost":36550,"ads":0},{"m":3,"c":"cp","p":"DWPLUS","units":164,"orders":0,"rev":7355400,"shipInc":0,"cogs":3832024,"pack":0,"fee":0,"shipCost":0,"ads":930296},{"m":3,"c":"direct","p":"MC","units":700,"orders":700,"rev":10266703,"shipInc":2100000,"cogs":3593346,"pack":0,"fee":513335,"shipCost":1505000,"ads":5661322},{"m":3,"c":"mmall","p":"MC","units":152,"orders":152,"rev":3531566,"shipInc":0,"cogs":1236048,"pack":0,"fee":0,"shipCost":326800,"ads":0},{"m":3,"c":"cp","p":"MC","units":308,"orders":0,"rev":4874185,"shipInc":0,"cogs":1705965,"pack":0,"fee":0,"shipCost":0,"ads":616477},{"m":3,"c":"direct","p":"ETC","units":1205,"orders":771,"rev":12867603,"shipInc":2313000,"cogs":4503661,"pack":0,"fee":643380,"shipCost":1657650,"ads":4549344},{"m":3,"c":"mmall","p":"ETC","units":454,"orders":229,"rev":5688271,"shipInc":0,"cogs":1990895,"pack":0,"fee":0,"shipCost":492350,"ads":0},{"m":3,"c":"cp","p":"ETC","units":518,"orders":0,"rev":4360225,"shipInc":0,"cogs":1526079,"pack":0,"fee":0,"shipCost":0,"ads":551472},{"m":2,"c":"direct","p":"PH","units":942,"orders":942,"rev":37038662,"shipInc":2826000,"cogs":10380840,"pack":644328,"fee":1851934,"shipCost":2025300,"ads":9865439},{"m":2,"c":"mmall","p":"PH","units":60,"orders":60,"rev":1697880,"shipInc":0,"cogs":661200,"pack":41040,"fee":0,"shipCost":129000,"ads":0},{"m":2,"c":"direct","p":"DWPRO","units":274,"orders":274,"rev":25704651,"shipInc":1096000,"cogs":9542050,"pack":213446,"fee":1285233,"shipCost":589100,"ads":5697571},{"m":2,"c":"mmall","p":"DWPRO","units":40,"orders":40,"rev":2640120,"shipInc":0,"cogs":1393000,"pack":31160,"fee":0,"shipCost":86000,"ads":0},{"m":2,"c":"cp","p":"DWPRO","units":72,"orders":0,"rev":4849200,"shipInc":0,"cogs":2507400,"pack":0,"fee":0,"shipCost":0,"ads":1607118},{"m":2,"c":"direct","p":"DWPLUS","units":190,"orders":190,"rev":12197000,"shipInc":760000,"cogs":4439540,"pack":148010,"fee":609850,"shipCost":408500,"ads":3040025},{"m":2,"c":"mmall","p":"DWPLUS","units":11,"orders":11,"rev":483483,"shipInc":0,"cogs":257026,"pack":8569,"fee":0,"shipCost":23650,"ads":0},{"m":2,"c":"cp","p":"DWPLUS","units":128,"orders":0,"rev":5740800,"shipInc":0,"cogs":2990848,"pack":0,"fee":0,"shipCost":0,"ads":1902611},{"m":2,"c":"direct","p":"ETC","units":2010,"orders":1279,"rev":24467128,"shipInc":3837000,"cogs":8563494,"pack":0,"fee":1223357,"shipCost":2749850,"ads":6753228},{"m":2,"c":"mmall","p":"ETC","units":531,"orders":289,"rev":6787823,"shipInc":0,"cogs":2375738,"pack":0,"fee":0,"shipCost":621350,"ads":0},{"m":2,"c":"cp","p":"ETC","units":640,"orders":0,"rev":5813290,"shipInc":0,"cogs":2034652,"pack":0,"fee":0,"shipCost":0,"ads":1926636},{"m":2,"c":"direct","p":"MC","units":797,"orders":797,"rev":12874502,"shipInc":2391000,"cogs":4506076,"pack":0,"fee":643725,"shipCost":1713550,"ads":8312786},{"m":2,"c":"mmall","p":"MC","units":91,"orders":91,"rev":2101498,"shipInc":0,"cogs":735524,"pack":0,"fee":0,"shipCost":195650,"ads":0},{"m":2,"c":"cp","p":"MC","units":252,"orders":0,"rev":3917855,"shipInc":0,"cogs":1371249,"pack":0,"fee":0,"shipCost":0,"ads":1298452},{"m":2,"c":"direct","p":"MK","units":236,"orders":236,"rev":6997236,"shipInc":708000,"cogs":1976972,"pack":161424,"fee":349862,"shipCost":507400,"ads":5299416},{"m":2,"c":"mmall","p":"MK","units":40,"orders":40,"rev":1131920,"shipInc":0,"cogs":335080,"pack":27360,"fee":0,"shipCost":86000,"ads":0},{"m":2,"c":"cp","p":"MK","units":53,"orders":0,"rev":1161230,"shipInc":0,"cogs":443981,"pack":0,"fee":0,"shipCost":0,"ads":384854},{"m":1,"c":"direct","p":"PH","units":750,"orders":750,"rev":28952453,"shipInc":2250000,"cogs":8265000,"pack":513000,"fee":1447623,"shipCost":1612500,"ads":8373859},{"m":1,"c":"mmall","p":"PH","units":24,"orders":24,"rev":679152,"shipInc":0,"cogs":264480,"pack":16416,"fee":0,"shipCost":51600,"ads":0},{"m":1,"c":"cp","p":"PH","units":224,"orders":0,"rev":5409600,"shipInc":0,"cogs":2468480,"pack":0,"fee":0,"shipCost":0,"ads":1221567},{"m":1,"c":"direct","p":"DWPRO","units":197,"orders":197,"rev":18298637,"shipInc":788000,"cogs":6860525,"pack":153463,"fee":914931,"shipCost":423550,"ads":5643494},{"m":1,"c":"mmall","p":"DWPRO","units":29,"orders":29,"rev":1914087,"shipInc":0,"cogs":1009925,"pack":22591,"fee":0,"shipCost":62350,"ads":0},{"m":1,"c":"cp","p":"DWPRO","units":180,"orders":0,"rev":12123000,"shipInc":0,"cogs":6268500,"pack":0,"fee":0,"shipCost":0,"ads":2737550},{"m":1,"c":"direct","p":"MK","units":502,"orders":502,"rev":14574012,"shipInc":1506000,"cogs":4205254,"pack":343368,"fee":728701,"shipCost":1079300,"ads":3811935},{"m":1,"c":"mmall","p":"MK","units":96,"orders":96,"rev":2716608,"shipInc":0,"cogs":804192,"pack":65664,"fee":0,"shipCost":206400,"ads":0},{"m":1,"c":"cp","p":"MK","units":37,"orders":0,"rev":810670,"shipInc":0,"cogs":309949,"pack":0,"fee":0,"shipCost":0,"ads":183061},{"m":1,"c":"direct","p":"DWPLUS","units":149,"orders":149,"rev":9507273,"shipInc":596000,"cogs":3481534,"pack":116071,"fee":475364,"shipCost":320350,"ads":1876390},{"m":1,"c":"mmall","p":"DWPLUS","units":25,"orders":25,"rev":1098825,"shipInc":0,"cogs":584150,"pack":19475,"fee":0,"shipCost":53750,"ads":0},{"m":1,"c":"cp","p":"DWPLUS","units":69,"orders":0,"rev":3094650,"shipInc":0,"cogs":1612254,"pack":0,"fee":0,"shipCost":0,"ads":698817},{"m":1,"c":"direct","p":"ETC","units":2270,"orders":1271,"rev":25120638,"shipInc":3813000,"cogs":8792223,"pack":0,"fee":1256032,"shipCost":2732650,"ads":10609363},{"m":1,"c":"mmall","p":"ETC","units":439,"orders":239,"rev":5712332,"shipInc":0,"cogs":1999316,"pack":0,"fee":0,"shipCost":513850,"ads":0},{"m":1,"c":"cp","p":"ETC","units":438,"orders":0,"rev":4386360,"shipInc":0,"cogs":1535226,"pack":0,"fee":0,"shipCost":0,"ads":938029},{"m":1,"c":"direct","p":"MC","units":433,"orders":433,"rev":8331286,"shipInc":1299000,"cogs":2915950,"pack":0,"fee":416564,"shipCost":930950,"ads":4278542},{"m":1,"c":"mmall","p":"MC","units":161,"orders":161,"rev":3635139,"shipInc":0,"cogs":1272299,"pack":0,"fee":0,"shipCost":346150,"ads":0},{"m":1,"c":"cp","p":"MC","units":157,"orders":0,"rev":2366480,"shipInc":0,"cogs":828268,"pack":0,"fee":0,"shipCost":0,"ads":586861},{"m":0,"c":"direct","p":"DWPRO","units":395,"orders":395,"rev":36253595,"shipInc":1580000,"cogs":13755875,"pack":307705,"fee":1812680,"shipCost":849250,"ads":11051588},{"m":0,"c":"mmall","p":"DWPRO","units":29,"orders":29,"rev":1914087,"shipInc":0,"cogs":1009925,"pack":22591,"fee":0,"shipCost":62350,"ads":0},{"m":0,"c":"cp","p":"DWPRO","units":183,"orders":0,"rev":12325050,"shipInc":0,"cogs":6372975,"pack":0,"fee":0,"shipCost":0,"ads":2723882},{"m":0,"c":"direct","p":"PH","units":796,"orders":796,"rev":28376181,"shipInc":2388000,"cogs":8771920,"pack":544464,"fee":1418809,"shipCost":1711400,"ads":9415254},{"m":0,"c":"mmall","p":"PH","units":46,"orders":46,"rev":1301708,"shipInc":0,"cogs":506920,"pack":31464,"fee":0,"shipCost":98900,"ads":0},{"m":0,"c":"cp","p":"PH","units":242,"orders":0,"rev":5844300,"shipInc":0,"cogs":2666840,"pack":0,"fee":0,"shipCost":0,"ads":1291612},{"m":0,"c":"direct","p":"MK","units":833,"orders":833,"rev":24266681,"shipInc":2499000,"cogs":6978041,"pack":569772,"fee":1213334,"shipCost":1790950,"ads":7196496},{"m":0,"c":"mmall","p":"MK","units":215,"orders":215,"rev":6084070,"shipInc":0,"cogs":1801055,"pack":147060,"fee":0,"shipCost":462250,"ads":0},{"m":0,"c":"cp","p":"MK","units":30,"orders":0,"rev":657300,"shipInc":0,"cogs":251310,"pack":0,"fee":0,"shipCost":0,"ads":145266},{"m":0,"c":"direct","p":"MC","units":593,"orders":593,"rev":12670168,"shipInc":1779000,"cogs":4434559,"pack":0,"fee":633509,"shipCost":1274950,"ads":2629714},{"m":0,"c":"mmall","p":"MC","units":270,"orders":270,"rev":6106769,"shipInc":0,"cogs":2137369,"pack":0,"fee":0,"shipCost":580500,"ads":0},{"m":0,"c":"cp","p":"MC","units":268,"orders":0,"rev":4127570,"shipInc":0,"cogs":1444649,"pack":0,"fee":0,"shipCost":0,"ads":912208},{"m":0,"c":"direct","p":"ETC","units":13211,"orders":847,"rev":29317480,"shipInc":2541000,"cogs":10261118,"pack":0,"fee":1465874,"shipCost":1821050,"ads":11742993},{"m":0,"c":"mmall","p":"ETC","units":551,"orders":334,"rev":7506497,"shipInc":0,"cogs":2627274,"pack":0,"fee":0,"shipCost":718100,"ads":0},{"m":0,"c":"cp","p":"ETC","units":864,"orders":0,"rev":10295715,"shipInc":0,"cogs":3603500,"pack":0,"fee":0,"shipCost":0,"ads":2275392},{"m":0,"c":"direct","p":"DWPLUS","units":91,"orders":91,"rev":6024502,"shipInc":364000,"cogs":2126306,"pack":70889,"fee":301225,"shipCost":195650,"ads":2664646},{"m":0,"c":"mmall","p":"DWPLUS","units":15,"orders":15,"rev":659295,"shipInc":0,"cogs":350490,"pack":11685,"fee":0,"shipCost":32250,"ads":0},{"m":0,"c":"cp","p":"DWPLUS","units":51,"orders":0,"rev":2287350,"shipInc":0,"cogs":1191666,"pack":0,"fee":0,"shipCost":0,"ads":505513},{"m":8,"c":"direct","p":"PH","units":486,"orders":486,"rev":26718592,"shipInc":1458000,"cogs":8108424,"pack":487458,"fee":1335930,"shipCost":1044900,"ads":9868998},{"m":8,"c":"mmall","p":"PH","units":22,"orders":22,"rev":889350,"shipInc":0,"cogs":367048,"pack":22066,"fee":0,"shipCost":47300,"ads":0},{"m":8,"c":"direct","p":"MK","units":614,"orders":614,"rev":15226121,"shipInc":1842000,"cogs":5143478,"pack":419976,"fee":761306,"shipCost":1320100,"ads":6983401},{"m":8,"c":"mmall","p":"MK","units":113,"orders":113,"rev":3197674,"shipInc":0,"cogs":946601,"pack":77292,"fee":0,"shipCost":242950,"ads":0},{"m":8,"c":"cp","p":"MK","units":351,"orders":0,"rev":7690410,"shipInc":0,"cogs":2940327,"pack":0,"fee":0,"shipCost":0,"ads":1638117},{"m":8,"c":"direct","p":"DWPRO","units":162,"orders":162,"rev":15383000,"shipInc":648000,"cogs":5641650,"pack":126198,"fee":769150,"shipCost":348300,"ads":3045328},{"m":8,"c":"mmall","p":"DWPRO","units":35,"orders":35,"rev":2310105,"shipInc":0,"cogs":1218875,"pack":27265,"fee":0,"shipCost":75250,"ads":0},{"m":8,"c":"cp","p":"DWPRO","units":29,"orders":0,"rev":1953150,"shipInc":0,"cogs":1009925,"pack":0,"fee":0,"shipCost":0,"ads":416036},{"m":8,"c":"direct","p":"DWPLUS","units":173,"orders":173,"rev":8387308,"shipInc":692000,"cogs":4042318,"pack":134767,"fee":419365,"shipCost":371950,"ads":5146711},{"m":8,"c":"mmall","p":"DWPLUS","units":7,"orders":7,"rev":307671,"shipInc":0,"cogs":163562,"pack":5453,"fee":0,"shipCost":15050,"ads":0},{"m":8,"c":"cp","p":"DWPLUS","units":99,"orders":0,"rev":4440150,"shipInc":0,"cogs":2313234,"pack":0,"fee":0,"shipCost":0,"ads":945787},{"m":8,"c":"direct","p":"ETC","units":566,"orders":498,"rev":7628175,"shipInc":1494000,"cogs":2669861,"pack":0,"fee":381409,"shipCost":1070700,"ads":2425603},{"m":8,"c":"mmall","p":"ETC","units":86,"orders":83,"rev":1265411,"shipInc":0,"cogs":442894,"pack":0,"fee":0,"shipCost":178450,"ads":0},{"m":8,"c":"cp","p":"ETC","units":234,"orders":0,"rev":2065870,"shipInc":0,"cogs":723054,"pack":0,"fee":0,"shipCost":0,"ads":440046},{"m":8,"c":"direct","p":"MC","units":414,"orders":414,"rev":6508201,"shipInc":1242000,"cogs":2277871,"pack":0,"fee":325410,"shipCost":890100,"ads":838990},{"m":8,"c":"mmall","p":"MC","units":77,"orders":77,"rev":1822121,"shipInc":0,"cogs":637742,"pack":0,"fee":0,"shipCost":165550,"ads":0},{"m":8,"c":"cp","p":"MC","units":40,"orders":0,"rev":711200,"shipInc":0,"cogs":248920,"pack":0,"fee":0,"shipCost":0,"ads":151491},{"m":2,"c":"cp","p":"PH","units":0,"orders":0,"rev":0,"shipInc":0,"cogs":0,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":5,"c":"cp","p":"DWPRO","units":0,"orders":0,"rev":0,"shipInc":0,"cogs":0,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":6,"c":"cp","p":"MK","units":0,"orders":0,"rev":0,"shipInc":0,"cogs":0,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":6,"c":"cp","p":"PH","units":0,"orders":0,"rev":0,"shipInc":0,"cogs":0,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":7,"c":"cp","p":"PH","units":0,"orders":0,"rev":0,"shipInc":0,"cogs":0,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":8,"c":"cp","p":"PH","units":0,"orders":0,"rev":0,"shipInc":0,"cogs":0,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":0,"c":"b2b","p":"PH","units":100,"orders":0,"rev":2803508,"shipInc":0,"cogs":1102000,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":2,"c":"b2b","p":"PH","units":300,"orders":0,"rev":8151000,"shipInc":0,"cogs":3306000,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":3,"c":"b2b","p":"PH","units":148,"orders":0,"rev":4976000,"shipInc":0,"cogs":1630960,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":4,"c":"b2b","p":"PH","units":150,"orders":0,"rev":4075500,"shipInc":0,"cogs":1653000,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":5,"c":"b2b","p":"PH","units":650,"orders":0,"rev":16870500,"shipInc":0,"cogs":7163000,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":5,"c":"b2b","p":"MK","units":260,"orders":0,"rev":5942040,"shipInc":0,"cogs":2178020,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":7,"c":"b2b","p":"PH","units":350,"orders":0,"rev":9255000,"shipInc":0,"cogs":5839400,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":7,"c":"b2b","p":"ETC","units":100,"orders":0,"rev":2310000,"shipInc":0,"cogs":808500,"pack":0,"fee":0,"shipCost":0,"ads":0},{"m":8,"c":"b2b","p":"PH","units":2500,"orders":0,"rev":56287000,"shipInc":0,"cogs":41710000,"pack":0,"fee":0,"shipCost":0,"ads":0}],"fixed":[78000000.0,67000000.0,60000000.0,89000000.0,77000000.0,58000000.0,48000000.0,43000000.0,46628932],"variable":[38000000.0,0,23000000.0,14000000.0,0,0,16000000.0,0,0],"b2bDeals":[{"m":0,"cust":"이화의대목동","p":"PH","u":100,"rev":2803508},{"m":2,"cust":"GPJ","p":"PH","u":300,"rev":8151000},{"m":3,"cust":"삼성SDS","p":"PH","u":18,"rev":909000},{"m":3,"cust":"인세션","p":"PH","u":30,"rev":1350000},{"m":3,"cust":"한국수출입은행","p":"PH","u":100,"rev":2717000},{"m":4,"cust":"업스테이지","p":"PH","u":150,"rev":4075500},{"m":5,"cust":"알로하플래닛","p":"PH","u":150,"rev":4075500},{"m":5,"cust":"티움","p":"PH","u":500,"rev":12795000},{"m":5,"cust":"DHL","p":"MK","u":260,"rev":5942040},{"m":7,"cust":"재승","p":"PH","u":350,"rev":9255000},{"m":7,"cust":"GS","p":"ETC","u":100,"rev":2310000},{"m":8,"cust":"오토앤(주)","p":"PH","u":2500,"rev":56287000}]};
@@ -275,9 +267,9 @@ function renderKpis(){
  const s=totals(period());const m=S.month==='all'?null:+S.month;const p=m!=null&&m>0?totals([m-1]):null;
  const label=m==null?CUM+' 누적':(m===0?'1월 (비교 없음)':'');
  const items=[
+  {l:'영업이익',hero:1,v:fmt(s.op),cls:s.op<0?'neg':'pos',d:p?delta(s.op,p.op):label},
   {l:'매출',v:fmt(s.sales),d:p?delta(s.sales,p.sales):label},
   {l:'공헌이익',v:fmt(s.contrib),d:`매출의 ${pct(s.contrib/s.sales)}`+(p?' · '+delta(s.contrib,p.contrib):'')},
-  {l:'영업이익',hero:1,v:fmt(s.op),cls:s.op<0?'neg':'pos',d:p?delta(s.op,p.op):label},
   {l:'영업이익률',v:pct(s.op/s.sales),cls:s.op<0?'neg':'pos',d:p?delta(s.op/s.sales,p.op/p.sales,true):label},
   {l:'광고비',v:fmt(s.ads),d:`B2C ROAS ${Math.round(s.b2cSales/s.ads*100)}% · B2C 매출의 ${pct(s.ads/s.b2cSales)}`}];
  $('kpis').innerHTML=items.map(i=>`<div class="kpi${i.hero?' hero':''}"><span class="l">${i.l}</span><span class="v num ${i.cls||''}">${i.v}</span><span class="d">${i.d||'&nbsp;'}</span></div>`).join('');
@@ -434,6 +426,27 @@ function renderB2B(){
  $('b2b-t').innerHTML=h+'</tbody>';
 }
 function render(){CHANNELS=S.b2b?[...B2C_CH,B2B_CH]:B2C_CH;document.querySelectorAll('.b2b-btn').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.b2b==='1')===S.b2b));document.querySelectorAll('.b2b-only').forEach(e=>e.hidden=!S.b2b);$('scope').textContent=S.b2b?'B2C + B2B':'B2C (B2B 제외)';renderKpis();renderWaterfall();renderRev();renderCm();renderOp();renderProd();renderAdr();renderUnit();renderPL();renderB2B();}
+// Let keyboard users scroll charts and tables when the container overflows.
+const scrollObserver = new ResizeObserver(entries => {
+ entries.forEach(({target}) => {
+  const scroll = target.classList.contains('scroll') ? target : target.parentElement;
+  const content = scroll.firstElementChild;
+  const label = content.getAttribute('aria-label') || scroll.closest('.panel').querySelector('h2').textContent.trim();
+  if (scroll.scrollWidth > scroll.clientWidth) {
+   scroll.tabIndex = 0;
+   scroll.setAttribute('role', 'region');
+   scroll.setAttribute('aria-label', label);
+  } else {
+   scroll.removeAttribute('tabindex');
+   scroll.removeAttribute('role');
+   scroll.removeAttribute('aria-label');
+  }
+ });
+});
+document.querySelectorAll('[data-scroll-for]').forEach(scroll => {
+ scrollObserver.observe(scroll);
+ scrollObserver.observe(scroll.firstElementChild);
+});
 initFilters();document.querySelectorAll('.b2b-btn').forEach(b=>b.onclick=()=>{S.b2b=b.dataset.b2b==='1';render();});render();
 setTheme(document.documentElement.getAttribute('data-theme')==='light'?'light':'dark');
 document.querySelectorAll('.theme-btn').forEach(b=>b.onclick=()=>setTheme(b.dataset.mode));
